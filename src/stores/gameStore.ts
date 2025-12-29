@@ -101,12 +101,19 @@ function createGameStore() {
                 })
             };
         }),
-        resetGame: () => {
-            if (typeof localStorage !== 'undefined') {
-                localStorage.removeItem(STORAGE_KEY);
-            }
-            set(initialState);
-        },
+        resetGame: () => update(state => ({
+            ...state,
+            rounds: [],
+            gameEnded: false,
+            gameStarted: false,
+            players: state.players.map(p => ({
+                ...p,
+                scores: [],
+                totalScore: 0,
+                isEliminated: false,
+                canReenter: false
+            }))
+        })),
         setMaxPoints: (points: number) => update(state => ({ ...state, maxPoints: points }))
     };
 }
